@@ -1,5 +1,6 @@
 
-name: Build APNA BAZAAR APk
+
+name: Build APNA BAZAAR APK
 
 on:
   workflow_dispatch:
@@ -7,15 +8,19 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+
 jobs:
   build:
+    name: Build Android APK
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Setup Java
+      - name: Setup JDK 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -24,16 +29,15 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.9'
+      - name: Make Gradle Executable
+        run: chmod +x gradlew
 
-      - name: Build APK
-        run: gradle assembleDebug
+      - name: Build Debug APK
+        run: ./gradlew assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: APNA-BAZAAR-APK
           path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
