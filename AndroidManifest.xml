@@ -1,10 +1,12 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.apnabazaar.customer">
+
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <application
         android:allowBackup="true"
-        android:label="अपना बाजार"
-        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        android:label="APNA BAZAAR"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar"
+        android:usesCleartextTraffic="true">
 
         <activity
             android:name=".MainActivity"
@@ -16,5 +18,7 @@
             </intent-filter>
 
         </activity>
+
     </application>
+
 </manifest>
