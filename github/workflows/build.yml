@@ -1,5 +1,5 @@
 
-name: Build APNA BAZAAR APK
+name: Build APNA BAZAAR APk
 
 on:
   workflow_dispatch:
