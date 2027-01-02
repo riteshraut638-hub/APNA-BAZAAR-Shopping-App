@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "913833274256",
+    "project_id": "apna-bazar-82fe1",
+    "storage_bucket": "apna-bazar-82fe1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:913833274256:android:2af42827b17d3f4769e115",
+        "android_client_info": {
+          "package_name": "com.apnabazaar.customer"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAElUXF5fpk1cNudaq-fRaawqQ8wWCz9PM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
