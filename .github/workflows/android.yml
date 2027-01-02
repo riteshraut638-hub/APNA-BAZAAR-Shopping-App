@@ -27,15 +27,6 @@ jobs:
         with:
           gradle-version: '8.7'
     
-  - name: Check Manifest
-        run: |
-          echo "All Manifest files:"
-          find . -name AndroidManifest.xml -print
-          echo "Manifest content:"
-          nl -ba app/src/main/AndroidManifest.xml
-          echo "First bytes:"
-          xxd -g 1 -l 80 app/src/main/AndroidManifest.xml
-
       - name: Build APK
          run: gradle --no-daemon assembleDebug --stacktrace
 
