@@ -1,123 +1,167 @@
 package com.apnabazaar.customer;
 
 import android.app.Activity;
-import android.os.Bundle;
 import android.graphics.Color;
+import android.graphics.Typeface;
+import android.os.Bundle;
 import android.view.Gravity;
+import android.view.View;
 import android.widget.*;
-import android.text.TextWatcher;
-import android.text.Editable;
-import java.util.ArrayList;
 
 public class MainActivity extends Activity {
 
-LinearLayout layout, productsLayout;  
-TextView cartText;  
-int total = 0;  
-int cartCount = 0;  
+    String[][] products = {
+        {"🍚", "Premium Chawal 5kg", "₹399", "₹499", "20% off", "★ 4.3"},
+        {"🌾", "Gehu Atta 10kg", "₹449", "₹550", "18% off", "★ 4.5"},
+        {"🍬", "Cheeni 1kg Pack", "₹45", "₹55", "18% off", "★ 4.2"},
+        {"🛢️", "Sarso Tel 1 Litre", "₹165", "₹199", "17% off", "★ 4.4"},
+        {"🫘", "Arhar Daal 1kg", "₹135", "₹160", "16% off", "★ 4.3"},
+        {"🧼", "Nahane ka Sabun 4pc", "₹99", "₹140", "29% off", "★ 4.6"},
+        {"🥛", "Doodh Powder 500g", "₹210", "₹260", "19% off", "★ 4.4"},
+        {"🍪", "Biscuit Family Pack", "₹79", "₹100", "21% off", "★ 4.1"}
+    };
 
-String[] names = {"चावल", "आटा", "चीनी", "तेल", "दाल", "साबुन"};  
-int[] prices = {50, 40, 45, 150, 100, 30};  
+    String[] categories = {"🛒\nAll", "🍚\nChawal", "🌾\nAtta", "🛢️\nTel", "🧼\nSabun", "🍪\nSnacks", "🥛\nDairy"};
 
-ArrayList<String> cart = new ArrayList<>();  
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
 
-@Override  
-protected void onCreate(Bundle savedInstanceState) {  
-    super.onCreate(savedInstanceState);  
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setBackgroundColor(Color.parseColor("#F5F5F5"));
 
-    layout = new LinearLayout(this);  
-    layout.setOrientation(1);  
-    layout.setPadding(20,20,20,20);  
-    layout.setBackgroundColor(Color.WHITE);  
+        // Header - Meesho style
+        LinearLayout header = new LinearLayout(this);
+        header.setOrientation(LinearLayout.VERTICAL);
+        header.setBackgroundColor(Color.WHITE);
+        header.setPadding(30, 35, 30, 25);
 
-    TextView title = new TextView(this);  
-    title.setText("अपना बाजार");  
-    title.setTextSize(30);  
-    title.setTextColor(Color.rgb(20,120,70));  
-    title.setGravity(Gravity.CENTER);  
-    layout.addView(title);  
+        TextView title = new TextView(this);
+        title.setText("APNA BAZAAR");
+        title.setTextSize(24);
+        title.setTypeface(null, Typeface.BOLD);
+        title.setTextColor(Color.parseColor("#9F2089"));
+        header.addView(title);
 
-    EditText search = new EditText(this);  
-    search.setHint("सामान खोजें...");  
-    layout.addView(search);  
+        TextView sub = new TextView(this);
+        sub.setText("📍 Bedauli  •  Free Delivery");
+        sub.setTextSize(13);
+        sub.setTextColor(Color.GRAY);
+        header.addView(sub);
 
-    cartText = new TextView(this);  
-    cartText.setText("🛒 Cart: 0 | Total: ₹0");  
-    cartText.setTextSize(20);  
-    cartText.setTextColor(Color.BLACK);  
-    layout.addView(cartText);  
+        EditText search = new EditText(this);
+        search.setHint("🔍  Search Chawal, Atta, Tel...");
+        search.setBackgroundColor(Color.parseColor("#F0F0F0"));
+        search.setPadding(30, 25, 30, 25);
+        LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(-1, -2);
+        sp.topMargin = 20;
+        search.setLayoutParams(sp);
+        header.addView(search);
+        root.addView(header);
 
-    TextView heading = new TextView(this);  
-    heading.setText("हमारे प्रोडक्ट");  
-    heading.setTextSize(22);  
-    heading.setTextColor(Color.BLACK);  
-    layout.addView(heading);  
+        ScrollView scroll = new ScrollView(this);
+        LinearLayout body = new LinearLayout(this);
+        body.setOrientation(LinearLayout.VERTICAL);
 
-    productsLayout = new LinearLayout(this);  
-    productsLayout.setOrientation(1);  
-    layout.addView(productsLayout);  
+        // Categories
+        HorizontalScrollView hsv = new HorizontalScrollView(this);
+        hsv.setHorizontalScrollBarEnabled(false);
+        LinearLayout catRow = new LinearLayout(this);
+        catRow.setPadding(20, 25, 20, 10);
+        for (String c : categories) {
+            TextView tv = new TextView(this);
+            tv.setText(c);
+            tv.setGravity(Gravity.CENTER);
+            tv.setTextSize(14);
+            tv.setPadding(25, 20, 25, 20);
+            catRow.addView(tv);
+        }
+        hsv.addView(catRow);
+        body.addView(hsv);
 
-    showProducts("");  
+        TextView offer = new TextView(this);
+        offer.setText("  🔥 Aaj ka Offer - Sab par 20% tak OFF");
+        offer.setTextColor(Color.WHITE);
+        offer.setTypeface(null, Typeface.BOLD);
+        offer.setBackgroundColor(Color.parseColor("#9F2089"));
+        offer.setPadding(20, 30, 20, 30);
+        body.addView(offer);
 
-    search.addTextChangedListener(new TextWatcher() {  
-        public void beforeTextChanged(CharSequence s,int st,int c,int a) {}  
-        public void onTextChanged(CharSequence s,int st,int before,int count) {  
-            showProducts(s.toString());  
-        }  
-        public void afterTextChanged(Editable e) {}  
-    });  
+        // Product Grid 2 column
+        for (int i = 0; i < products.length; i += 2) {
+            LinearLayout row = new LinearLayout(this);
+            row.setPadding(12, 12, 12, 0);
+            row.addView(makeCard(products[i]));
+            if (i + 1 < products.length) row.addView(makeCard(products[i + 1]));
+            body.addView(row);
+        }
 
-    Button order = new Button(this);  
-    order.setText("ORDER NOW");  
-    layout.addView(order);  
+        scroll.addView(body);
+        root.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
 
-    order.setOnClickListener(v -> {  
-        if(cartCount == 0) {  
-            Toast.makeText(this,"पहले सामान Cart में जोड़ें",Toast.LENGTH_SHORT).show();  
-        } else {  
-            Toast.makeText(this,  
-                "ऑर्डर सिस्टम अभी जोड़ना बाकी है। Total: ₹"+total,  
-                Toast.LENGTH_LONG).show();  
-        }  
-    });  
+        // Bottom Navigation
+        LinearLayout bottom = new LinearLayout(this);
+        bottom.setBackgroundColor(Color.WHITE);
+        bottom.setPadding(0, 20, 0, 20);
+        String[] menus = {"🏠\nHome", "▦\nCategories", "🛒\nCart", "👤\nAccount"};
+        for (String m : menus) {
+            TextView tv = new TextView(this);
+            tv.setText(m);
+            tv.setGravity(Gravity.CENTER);
+            tv.setTextSize(13);
+            tv.setLayoutParams(new LinearLayout.LayoutParams(0, -2, 1));
+            bottom.addView(tv);
+        }
+        root.addView(bottom);
 
-    TextView payment = new TextView(this);  
-    payment.setText("भुगतान: केवल Cash on Delivery");  
-    payment.setTextSize(17);  
-    payment.setTextColor(Color.BLACK);  
-    layout.addView(payment);  
+        setContentView(root);
+    }
 
-    ScrollView scroll = new ScrollView(this);  
-    scroll.addView(layout);  
-    setContentView(scroll);  
-}  
+    View makeCard(String[] p) {
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setBackgroundColor(Color.WHITE);
+        card.setPadding(25, 25, 25, 25);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1);
+        lp.setMargins(8, 8, 8, 8);
+        card.setLayoutParams(lp);
 
-void showProducts(String query) {  
-    productsLayout.removeAllViews();  
+        TextView img = new TextView(this);
+        img.setText(p[0]);
+        img.setTextSize(65);
+        img.setGravity(Gravity.CENTER);
+        img.setBackgroundColor(Color.parseColor("#FFF0F7"));
+        img.setPadding(0, 40, 0, 40);
+        card.addView(img);
 
-    for(int i=0;i<names.length;i++) {  
-        final int index = i;  
+        TextView name = new TextView(this);
+        name.setText(p[1]);
+        name.setTextSize(15);
+        name.setPadding(0, 15, 0, 5);
+        card.addView(name);
 
-        if(!names[i].contains(query)) continue;  
+        TextView price = new TextView(this);
+        price.setText(p[2] + "  " + p[3] + "  " + p[4]);
+        price.setTextSize(15);
+        price.setTypeface(null, Typeface.BOLD);
+        price.setTextColor(Color.parseColor("#038D63"));
+        card.addView(price);
 
-        TextView name = new TextView(this);  
-        name.setText(names[i]+" - ₹"+prices[i]);  
-        name.setTextSize(19);  
-        name.setTextColor(Color.BLACK);  
-        productsLayout.addView(name);  
+        TextView rating = new TextView(this);
+        rating.setText(p[5] + "  •  Free Delivery");
+        rating.setTextSize(12);
+        rating.setTextColor(Color.GRAY);
+        card.addView(rating);
 
-        Button add = new Button(this);  
-        add.setText("ADD TO CART");  
-        productsLayout.addView(add);  
+        Button add = new Button(this);
+        add.setText("ADD TO CART");
+        add.setTextColor(Color.parseColor("#9F2089"));
+        add.setOnClickListener(v ->
+            Toast.makeText(this, p[1] + " cart me gaya 🛒", Toast.LENGTH_SHORT).show()
+        );
+        card.addView(add);
 
-        add.setOnClickListener(v -> {  
-            total += prices[index];  
-            cartCount++;  
-            cart.add(names[index]);  
-            cartText.setText("🛒 Cart: "+cartCount+" | Total: ₹"+total);  
-            Toast.makeText(this,names[index]+" Cart में जुड़ गया",Toast.LENGTH_SHORT).show();  
-        });  
-    }  
-}
-
+        return card;
+    }
 }
