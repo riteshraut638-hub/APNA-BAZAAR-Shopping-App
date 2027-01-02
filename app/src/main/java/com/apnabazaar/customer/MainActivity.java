@@ -10,7 +10,6 @@ import java.util.*;
 
 public class MainActivity extends Activity {
 
-    // emoji, naam, price, purana price, off, rating, category
     String[][] products = {
         {"🍚","Premium Chawal 5kg","399","499","20% off","★ 4.3","Chawal"},
         {"🌾","Gehu Atta 10kg","449","550","18% off","★ 4.5","Atta"},
@@ -67,7 +66,6 @@ public class MainActivity extends Activity {
         header.addView(search);
         root.addView(header);
 
-        // Search chalne ke liye
         search.addTextChangedListener(new TextWatcher() {
             public void beforeTextChanged(CharSequence s,int a,int b,int c){}
             public void onTextChanged(CharSequence s,int a,int b,int c){ showProducts(); }
@@ -78,7 +76,6 @@ public class MainActivity extends Activity {
         LinearLayout body = new LinearLayout(this);
         body.setOrientation(LinearLayout.VERTICAL);
 
-        // Category tap ke liye
         HorizontalScrollView hsv = new HorizontalScrollView(this);
         hsv.setHorizontalScrollBarEnabled(false);
         LinearLayout catRow = new LinearLayout(this);
@@ -118,7 +115,6 @@ public class MainActivity extends Activity {
         scroll.addView(body);
         root.addView(scroll, new LinearLayout.LayoutParams(-1,0,1));
 
-        // Bottom menu tap ke liye
         LinearLayout bottom = new LinearLayout(this);
         bottom.setBackgroundColor(Color.WHITE);
         bottom.setPadding(0,20,0,20);
@@ -168,99 +164,4 @@ public class MainActivity extends Activity {
         if (list.isEmpty()) {
             TextView tv = new TextView(this);
             tv.setText("\n\n😔 Ye saaman nahi mila\nDusra naam likh ke dekho");
-            tv.setGravity(Gravity.CENTER);
-            tv.setTextSize(17);
-            grid.addView(tv);
-            return;
-        }
-
-        for (int i=0;i<list.size();i+=2) {
-            LinearLayout row = new LinearLayout(this);
-            row.setPadding(12,12,12,0);
-            row.addView(makeCard(list.get(i)));
-            if (i+1<list.size()) row.addView(makeCard(list.get(i+1)));
-            else {
-                View empty = new View(this);
-                empty.setLayoutParams(new LinearLayout.LayoutParams(0,-2,1));
-                row.addView(empty);
-            }
-            grid.addView(row);
-        }
-    }
-
-    View makeCard(String[] p) {
-        LinearLayout card = new LinearLayout(this);
-        card.setOrientation(LinearLayout.VERTICAL);
-        card.setBackgroundColor(Color.WHITE);
-        card.setPadding(25,25,25,25);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0,-2,1);
-        lp.setMargins(8,8,8,8);
-        card.setLayoutParams(lp);
-
-        // Pure card par tap
-        card.setOnClickListener(v ->
-            new AlertDialog.Builder(this)
-                .setTitle(p[0]+" "+p[1])
-                .setMessage("Price: ₹"+p[2]+"\nPurana Price: ₹"+p[3]+"\nDiscount: "+p[4]+"\nRating: "+p[5]+"\nFree Delivery 🚚")
-                .setPositiveButton("ADD TO CART",(d,w)->addToCart(p))
-                .setNegativeButton("Band Karo",null)
-                .show());
-
-        TextView img = new TextView(this);
-        img.setText(p[0]); img.setTextSize(65); img.setGravity(Gravity.CENTER);
-        img.setBackgroundColor(Color.parseColor("#FFF0F7"));
-        img.setPadding(0,40,0,40);
-        card.addView(img);
-
-        TextView name = new TextView(this);
-        name.setText(p[1]); name.setTextSize(15); name.setPadding(0,15,0,5);
-        card.addView(name);
-
-        TextView price = new TextView(this);
-        price.setText("₹"+p[2]+"  ₹"+p[3]+"  "+p[4]);
-        price.setTypeface(null,Typeface.BOLD);
-        price.setTextColor(Color.parseColor("#038D63"));
-        card.addView(price);
-
-        TextView rating = new TextView(this);
-        rating.setText(p[5]+"  •  Free Delivery");
-        rating.setTextColor(Color.GRAY); rating.setTextSize(12);
-        card.addView(rating);
-
-        Button add = new Button(this);
-        add.setText("ADD TO CART");
-        add.setTextColor(Color.parseColor("#9F2089"));
-        add.setOnClickListener(v -> addToCart(p));
-        card.addView(add);
-
-        return card;
-    }
-
-    void addToCart(String[] p) {
-        cart.add(p);
-        cartMenu.setText("🛒\nCart ("+cart.size()+")");
-        Toast.makeText(this,p[1]+" cart me gaya 🛒",Toast.LENGTH_SHORT).show();
-    }
-
-    void showCart() {
-        if (cart.isEmpty()) {
-            Toast.makeText(this,"Cart khaali hai, pehle saaman jodo",Toast.LENGTH_SHORT).show();
-            return;
-        }
-        StringBuilder sb = new StringBuilder();
-        int total = 0;
-        for (String[] p : cart) {
-            sb.append(p[0]).append(" ").append(p[1]).append(" - ₹").append(p[2]).append("\n");
-            total += Integer.parseInt(p[2]);
-        }
-        sb.append("\nTotal: ₹").append(total).append("\nDelivery: FREE");
-
-        new AlertDialog.Builder(this)
-            .setTitle("🛒 Mera Cart")
-            .setMessage(sb.toString())
-            .setPositiveButton("ORDER KARO",(d,w)->
-                Toast.makeText(this,"Order ho gaya ✅ ₹"+total,Toast.LENGTH_LONG).show())
-            .setNegativeButton("Aur Saaman Lo",null)
-            .show();
-    }
-}
+            tv.setGravity
